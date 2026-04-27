@@ -1,0 +1,957 @@
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Авто Событие Ростов-на-Дону</title>
+    <meta
+      name="description"
+      content="Презентационный сайт автомобильного мероприятия в Ростове-на-Дону: автомобильная культура, живое общение, соревнования и атмосфера."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700;800&family=Unbounded:wght@500;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --bg: #071018;
+        --panel: rgba(14, 20, 30, 0.85);
+        --panel-strong: rgba(17, 25, 38, 0.96);
+        --text: #f4f7fb;
+        --muted: #9daabc;
+        --line: rgba(255, 255, 255, 0.08);
+        --aqua: #59e4ff;
+        --coral: #ff756f;
+        --soft: rgba(89, 228, 255, 0.14);
+        --shadow: 0 28px 80px rgba(0, 0, 0, 0.42);
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        margin: 0;
+        font-family: "Manrope", sans-serif;
+        color: var(--text);
+        background:
+          radial-gradient(circle at left top, rgba(255, 117, 111, 0.18), transparent 30%),
+          radial-gradient(circle at 85% 15%, rgba(89, 228, 255, 0.14), transparent 24%),
+          linear-gradient(135deg, #04070b 0%, #09111a 55%, #111b28 100%);
+        overflow-x: hidden;
+      }
+
+      body::before {
+        content: "";
+        position: fixed;
+        inset: 0;
+        pointer-events: none;
+        opacity: 0.05;
+        background-image:
+          linear-gradient(rgba(255, 255, 255, 0.08) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(255, 255, 255, 0.08) 1px, transparent 1px);
+        background-size: 42px 42px;
+        mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.6), transparent 90%);
+      }
+
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+
+      .container {
+        width: min(1180px, calc(100% - 40px));
+        margin: 0 auto;
+      }
+
+      .topbar {
+        position: sticky;
+        top: 0;
+        z-index: 10;
+        backdrop-filter: blur(18px);
+        background: rgba(7, 16, 24, 0.74);
+        border-bottom: 1px solid var(--line);
+      }
+
+      .topbar-inner {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 18px;
+        padding: 16px 0;
+      }
+
+      .brand {
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+      }
+
+      .brand strong,
+      .hero-title,
+      .section-title,
+      .metric strong,
+      .poster-word {
+        font-family: "Unbounded", sans-serif;
+      }
+
+      .brand strong {
+        font-size: 0.95rem;
+        letter-spacing: 0.18em;
+        text-transform: uppercase;
+        overflow-wrap: anywhere;
+      }
+
+      .brand span,
+      .nav {
+        color: var(--muted);
+      }
+
+      .nav {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: flex-end;
+        gap: 18px;
+        font-size: 0.95rem;
+      }
+
+      .hero {
+        padding: 82px 0 56px;
+      }
+
+      .hero-grid {
+        display: grid;
+        grid-template-columns: minmax(0, 1.08fr) minmax(320px, 0.92fr);
+        gap: 24px;
+        align-items: stretch;
+      }
+
+      .panel,
+      .feature,
+      .stage,
+      .contact,
+      .poster-preview {
+        background: var(--panel);
+        border: 1px solid var(--line);
+        border-radius: 30px;
+        box-shadow: var(--shadow);
+        backdrop-filter: blur(12px);
+      }
+
+      .hero-main {
+        padding: 34px;
+        background:
+          linear-gradient(180deg, rgba(255, 255, 255, 0.04), transparent 35%),
+          linear-gradient(135deg, rgba(89, 228, 255, 0.1), transparent 48%),
+          var(--panel);
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+      }
+
+      .eyebrow {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        color: #d5faff;
+        text-transform: uppercase;
+        letter-spacing: 0.16em;
+        font-size: 0.74rem;
+      }
+
+      .eyebrow::before {
+        content: "";
+        width: 9px;
+        height: 9px;
+        border-radius: 50%;
+        background: linear-gradient(135deg, var(--aqua), var(--coral));
+        box-shadow: 0 0 14px rgba(89, 228, 255, 0.26);
+      }
+
+      .hero-title {
+        margin: 20px 0 18px;
+        font-size: clamp(2.9rem, 6.3vw, 5.6rem);
+        line-height: 0.95;
+        text-transform: uppercase;
+        max-width: 10ch;
+        overflow-wrap: anywhere;
+        text-wrap: balance;
+      }
+
+      .hero-title span {
+        display: block;
+        color: var(--aqua);
+      }
+
+      .hero-text,
+      .hero-subtext,
+      .section-note,
+      .feature p,
+      .stage p,
+      .contact p,
+      .metric span {
+        color: var(--muted);
+      }
+
+      .hero-text {
+        max-width: 690px;
+        font-size: clamp(1rem, 1.2vw, 1.05rem);
+        line-height: 1.85;
+        margin: 0;
+        text-wrap: pretty;
+      }
+
+      .hero-subtext {
+        margin: 18px 0 0;
+        line-height: 1.8;
+        text-wrap: pretty;
+      }
+
+      .hero-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 14px;
+        margin-top: 28px;
+      }
+
+      .button {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 54px;
+        padding: 0 22px;
+        border-radius: 999px;
+        font-weight: 800;
+        border: 1px solid transparent;
+        white-space: nowrap;
+      }
+
+      .button-primary {
+        background: linear-gradient(135deg, var(--aqua), var(--coral));
+        color: #071018;
+      }
+
+      .button-secondary {
+        border-color: rgba(255, 255, 255, 0.14);
+        background: rgba(255, 255, 255, 0.03);
+      }
+
+      .hero-side {
+        display: grid;
+        gap: 18px;
+      }
+
+      .poster-preview {
+        padding: 20px;
+        min-height: 100%;
+        display: flex;
+      }
+
+      .poster-card {
+        min-height: 100%;
+        width: 100%;
+        border-radius: 24px;
+        padding: 28px;
+        overflow: hidden;
+        position: relative;
+        background:
+          radial-gradient(circle at top left, rgba(255, 117, 111, 0.26), transparent 28%),
+          radial-gradient(circle at bottom right, rgba(89, 228, 255, 0.22), transparent 30%),
+          linear-gradient(160deg, #08121b 0%, #111b29 100%);
+        border: 1px solid rgba(255, 255, 255, 0.08);
+      }
+
+      .poster-card::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background:
+          linear-gradient(120deg, transparent, rgba(255, 255, 255, 0.04), transparent),
+          linear-gradient(180deg, rgba(255, 255, 255, 0.04), transparent);
+        pointer-events: none;
+      }
+
+      .poster-label {
+        position: relative;
+        color: #c7f5ff;
+        text-transform: uppercase;
+        letter-spacing: 0.18em;
+        font-size: 0.75rem;
+      }
+
+      .poster-word {
+        position: relative;
+        margin: 18px 0 14px;
+        font-size: clamp(2.3rem, 5vw, 4.2rem);
+        line-height: 0.96;
+        text-transform: uppercase;
+        overflow-wrap: anywhere;
+        text-wrap: balance;
+      }
+
+      .poster-word span {
+        display: block;
+        color: var(--coral);
+      }
+
+      .poster-list {
+        position: relative;
+        margin: 0;
+        padding: 0;
+        list-style: none;
+        display: grid;
+        gap: 10px;
+        color: #e8f2fb;
+      }
+
+      .poster-list li {
+        padding-left: 16px;
+        position: relative;
+      }
+
+      .poster-list li::before {
+        content: "";
+        position: absolute;
+        left: 0;
+        top: 0.72em;
+        width: 7px;
+        height: 7px;
+        border-radius: 50%;
+        background: var(--aqua);
+      }
+
+      .poster-foot {
+        position: relative;
+        margin-top: 20px;
+        color: #bfd2e5;
+        line-height: 1.7;
+      }
+
+      .metrics {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 14px;
+      }
+
+      .metric {
+        padding: 18px;
+        border-radius: 22px;
+        border: 1px solid var(--line);
+        background: rgba(255, 255, 255, 0.03);
+        min-height: 100%;
+      }
+
+      .metric strong {
+        display: block;
+        margin-bottom: 6px;
+        font-size: 1.45rem;
+        color: var(--aqua);
+      }
+
+      section {
+        padding: 30px 0;
+      }
+
+      .section-head {
+        display: flex;
+        align-items: end;
+        justify-content: space-between;
+        gap: 20px;
+        margin-bottom: 24px;
+      }
+
+      .section-title {
+        margin: 0;
+        font-size: clamp(1.9rem, 4vw, 3.4rem);
+        text-transform: uppercase;
+        line-height: 1;
+        text-wrap: balance;
+      }
+
+      .section-note {
+        max-width: 520px;
+        line-height: 1.75;
+        margin: 0;
+      }
+
+      .features {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 18px;
+      }
+
+      .feature,
+      .stage,
+      .contact {
+        padding: 24px;
+        min-height: 100%;
+      }
+
+      .feature strong,
+      .stage strong,
+      .contact strong {
+        display: block;
+        margin-bottom: 12px;
+        color: var(--text);
+        font-size: 1.08rem;
+      }
+
+      .feature p,
+      .stage p,
+      .contact p {
+        margin: 0;
+        line-height: 1.8;
+      }
+
+      .stages {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 18px;
+      }
+
+      .stage span {
+        display: inline-flex;
+        margin-bottom: 14px;
+        color: var(--coral);
+        font-size: 0.82rem;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+      }
+
+      .contact-grid {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) 320px;
+        gap: 18px;
+      }
+
+      .contact-card {
+        padding: 22px;
+        border-radius: 24px;
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        background:
+          radial-gradient(circle at top left, rgba(255, 117, 111, 0.18), transparent 30%),
+          rgba(255, 255, 255, 0.03);
+      }
+
+      .contact-links {
+        display: grid;
+        gap: 12px;
+        margin-top: 18px;
+      }
+
+      .contact-links a {
+        display: block;
+        padding: 12px 14px;
+        border-radius: 16px;
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        background: rgba(255, 255, 255, 0.03);
+        word-break: break-word;
+      }
+
+      footer {
+        padding: 20px 0 42px;
+        color: var(--muted);
+      }
+
+      @media (min-width: 1440px) {
+        .container {
+          width: min(1340px, calc(100% - 96px));
+        }
+
+        .hero-grid {
+          grid-template-columns: minmax(0, 1.12fr) minmax(380px, 0.88fr);
+          gap: 34px;
+        }
+
+        .hero-main,
+        .poster-preview,
+        .feature,
+        .stage,
+        .contact,
+        .contact-card {
+          padding: 30px;
+        }
+
+        .metrics {
+          gap: 16px;
+        }
+      }
+
+      @media (min-width: 1280px) {
+        .container {
+          width: min(1280px, calc(100% - 72px));
+        }
+
+        .hero-grid {
+          grid-template-columns: minmax(0, 1.08fr) minmax(360px, 0.92fr);
+          gap: 32px;
+        }
+
+        .features,
+        .stages {
+          gap: 22px;
+        }
+      }
+
+      @media (max-width: 1180px) {
+        .container {
+          width: min(100% - 32px, 100%);
+        }
+
+        .hero-grid {
+          grid-template-columns: minmax(0, 1fr) minmax(300px, 0.88fr);
+        }
+
+        .features {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+      }
+
+      @media (max-width: 900px) {
+        .topbar-inner {
+          align-items: start;
+          flex-direction: column;
+        }
+
+        .nav {
+          width: 100%;
+          justify-content: flex-start;
+          gap: 10px 16px;
+        }
+
+        .hero {
+          padding-top: 56px;
+        }
+
+        .hero-grid,
+        .features,
+        .stages,
+        .contact-grid,
+        .metrics {
+          grid-template-columns: 1fr;
+        }
+
+        .hero-side {
+          gap: 14px;
+        }
+
+        .section-head {
+          align-items: start;
+          flex-direction: column;
+        }
+
+        .section-note {
+          max-width: none;
+        }
+      }
+
+      @media (max-width: 980px) {
+        .hero {
+          padding-top: 60px;
+        }
+
+        .hero-title {
+          max-width: none;
+        }
+      }
+
+      @media (max-width: 760px) {
+        .container {
+          width: calc(100% - 24px);
+        }
+
+        .hero {
+          padding-top: 38px;
+          padding-bottom: 40px;
+        }
+
+        .hero-grid,
+        .features,
+        .stages,
+        .contact-grid,
+        .metrics {
+          gap: 14px;
+        }
+
+        .hero-main,
+        .poster-preview,
+        .feature,
+        .stage,
+        .contact,
+        .contact-card {
+          padding: 18px;
+        }
+
+        .hero-title {
+          font-size: clamp(2.4rem, 11vw, 4rem);
+          line-height: 0.98;
+        }
+
+        .eyebrow {
+          gap: 8px;
+          font-size: 0.68rem;
+          letter-spacing: 0.12em;
+        }
+
+        .poster-label {
+          font-size: 0.68rem;
+          letter-spacing: 0.14em;
+        }
+
+        .hero-text,
+        .hero-subtext,
+        .section-note,
+        .feature p,
+        .stage p,
+        .contact p,
+        .metric span,
+        .poster-foot {
+          font-size: 0.96rem;
+          line-height: 1.72;
+        }
+
+        .hero-actions {
+          flex-direction: column;
+        }
+
+        .hero-actions .button {
+          width: 100%;
+        }
+
+        .button {
+          min-height: 52px;
+          padding: 0 18px;
+          font-size: 0.96rem;
+        }
+
+        .metrics {
+          gap: 12px;
+        }
+
+        .poster-card {
+          padding: 22px;
+        }
+
+        .poster-word {
+          font-size: clamp(2rem, 10vw, 3rem);
+        }
+
+        .poster-list {
+          gap: 8px;
+          font-size: 0.95rem;
+        }
+
+        .contact-links a {
+          font-size: 0.94rem;
+        }
+      }
+
+      @media (max-width: 480px) {
+        .container {
+          width: calc(100% - 20px);
+        }
+
+        .topbar-inner {
+          gap: 14px;
+          padding: 14px 0;
+        }
+
+        .panel,
+        .feature,
+        .stage,
+        .contact,
+        .poster-preview,
+        .contact-card {
+          border-radius: 24px;
+        }
+
+        .hero-main,
+        .poster-preview,
+        .feature,
+        .stage,
+        .contact,
+        .contact-card {
+          padding: 16px;
+        }
+
+        .brand strong {
+          font-size: 0.82rem;
+        }
+
+        .brand span,
+        .nav {
+          font-size: 0.88rem;
+        }
+
+        .section-title {
+          font-size: clamp(1.7rem, 9vw, 2.5rem);
+        }
+
+        .hero-title {
+          font-size: clamp(2rem, 11vw, 3.1rem);
+        }
+
+        .poster-word {
+          font-size: clamp(1.7rem, 10vw, 2.5rem);
+        }
+
+        .hero-text,
+        .hero-subtext,
+        .section-note,
+        .feature p,
+        .stage p,
+        .contact p,
+        .metric span,
+        .poster-foot,
+        .poster-list {
+          font-size: 0.92rem;
+        }
+
+        .metric {
+          padding: 16px;
+        }
+
+        .button {
+          min-height: 50px;
+          font-size: 0.92rem;
+        }
+
+        .poster-preview,
+        .poster-card {
+          min-height: auto;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="container topbar-inner">
+        <div class="brand">
+          <strong>Авто Событие</strong>
+          <span>Автомобильная культура • Ростов-на-Дону</span>
+        </div>
+        <nav class="nav">
+          <a href="#idea">О проекте</a>
+          <a href="#benefits">Что внутри</a>
+          <a href="#format">Формат</a>
+          <a href="#contact">Контакт</a>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero" id="top">
+        <div class="container hero-grid">
+          <article class="hero-main panel">
+            <div class="eyebrow">Автомобильная культура • Живое событие</div>
+            <h1 class="hero-title">
+              Авто события
+              <span>для города</span>
+              и комьюнити
+            </h1>
+            <p class="hero-text">
+              Мы планируем серию специализированных автомобильных мероприятий в Ростове-на-Дону с
+              возможностью дальнейшего масштабирования в выездной формат. Это не просто встреча, а
+              пространство, где автомобильная культура становится центром внимания.
+            </p>
+            <p class="hero-subtext">
+              В программе: автомобильные интерактивы, зоны соревнований, розыгрыши подарков,
+              живое общение, мерч, еда и атмосфера, которая действительно цепляет аудиторию.
+            </p>
+            <div class="hero-actions">
+              <a class="button button-primary" href="#contact">Узнать детали</a>
+              <a class="button button-secondary" href="#poster">Посмотреть постер</a>
+            </div>
+          </article>
+
+          <aside class="hero-side">
+            <div class="poster-preview" id="poster">
+              <div class="poster-card">
+                <div class="poster-label">Рекламный постер мероприятия</div>
+                <div class="poster-word">
+                  Авто
+                  <span>встреча</span>
+                  нового формата
+                </div>
+                <ul class="poster-list">
+                  <li>Ростов-на-Дону</li>
+                  <li>Соревнования: звук, чистота, тюнинг</li>
+                  <li>Призы, подарки, мерч, еда и живое общение</li>
+                  <li>Стримеры, блогеры, авто-комьюнити</li>
+                </ul>
+                <div class="poster-foot">
+                  Пространство, где люди собираются вокруг автомобилей, общения, активности и
+                  атмосферы, которую хочется проживать снова.
+                </div>
+              </div>
+            </div>
+
+            <div class="metrics">
+              <div class="metric">
+                <strong>01</strong>
+                <span>Городской старт с потенциалом выездного масштабирования.</span>
+              </div>
+              <div class="metric">
+                <strong>02</strong>
+                <span>Живое сообщество, вовлечённость и сильная автомобильная атмосфера.</span>
+              </div>
+              <div class="metric">
+                <strong>03</strong>
+                <span>Развлекательный формат с соревнованиями, призами и общением.</span>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <section id="idea">
+        <div class="container">
+          <div class="section-head">
+            <h2 class="section-title">Суть проекта</h2>
+            <p class="section-note">
+              Мероприятия будут проходить в стиле развлекательных встреч и живого общения, где
+              автомобильная культура становится центром внимания, а сама площадка — местом силы
+              для участников, зрителей и авто-комьюнити.
+            </p>
+          </div>
+          <div class="features">
+            <article class="feature">
+              <strong>Живая атмосфера</strong>
+              <p>
+                Это формат живой встречи, где люди приезжают не только показать машину, но и стать
+                частью общего движения, увидеть проекты и почувствовать настоящую среду.
+              </p>
+            </article>
+            <article class="feature">
+              <strong>Автомобильный интерес</strong>
+              <p>
+                В центре внимания будут автомобили, звук, чистота, тюнинг, внешний вид проектов и
+                сам стиль автомобильной культуры.
+              </p>
+            </article>
+            <article class="feature">
+              <strong>Запоминающийся формат</strong>
+              <p>
+                Простая, но сильная структура делает мероприятие понятным, красивым и интересным:
+                интерактив, розыгрыши, медиа, еда, мерч и общение в одном пространстве.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section id="benefits">
+        <div class="container">
+          <div class="section-head">
+            <h2 class="section-title">Что внутри</h2>
+            <p class="section-note">
+              Проект строится как яркое городское событие с понятной структурой, красивой
+              атмосферой и возможностью собрать вокруг себя сильное автомобильное сообщество.
+            </p>
+          </div>
+          <div class="features">
+            <article class="feature">
+              <strong>Соревнования</strong>
+              <p>
+                На площадке будут выделены зоны, в которых определяется тройка лидеров по
+                номинациям: звук, чистота и тюнинг.
+              </p>
+            </article>
+            <article class="feature">
+              <strong>Интерактив и польза</strong>
+              <p>
+                Наша команда может проводить мастер-класс по чистке или полировке, чтобы добавить
+                участникам практический и зрелищный элемент.
+              </p>
+            </article>
+            <article class="feature">
+              <strong>Медиа и движение</strong>
+              <p>
+                Хотим приглашать стримеров и блогеров, которым интересны яркие и запоминающиеся
+                события в авто-мире.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section id="format">
+        <div class="container">
+          <div class="section-head">
+            <h2 class="section-title">Как это будет</h2>
+            <p class="section-note">
+              Ниже краткая структура мероприятия для понимания формата. Всё строится на стиле,
+              визуальной аккуратности, движении и атмосфере, которая запоминается.
+            </p>
+          </div>
+          <div class="stages">
+            <article class="stage">
+              <span>Шаг 01</span>
+              <strong>Подготовка площадки</strong>
+              <p>
+                Выбираем место встречи, ограждаем его и создаём минимальное, но стильное
+                оформление, чтобы площадка выглядела собранно и фотогенично.
+              </p>
+            </article>
+            <article class="stage">
+              <span>Шаг 02</span>
+              <strong>Соревновательные зоны</strong>
+              <p>
+                Выделяются зоны активностей, где формируется тройка лидеров по номинациям: звук,
+                чистота и тюнинг.
+              </p>
+            </article>
+            <article class="stage">
+              <span>Шаг 03</span>
+              <strong>Интерактив и мастер-класс</strong>
+              <p>
+                Наша команда может провести мастер-класс по чистке или полировке, чтобы усилить
+                интерес участников и сделать программу полезной.
+              </p>
+            </article>
+            <article class="stage">
+              <span>Шаг 04</span>
+              <strong>Мерч, еда и медиа</strong>
+              <p>
+                На площадке можно продавать мерч, напитки и еду, а также привлекать стримеров и
+                блогеров, заинтересованных в ярких автомобильных событиях.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section id="contact">
+        <div class="container contact-grid">
+          <article class="contact">
+            <strong>Краткая информация для понимания</strong>
+            <p>
+              Это мероприятие задумывается как живая автомобильная встреча с атмосферой, движением,
+              красивой площадкой, соревновательными зонами, активностями и настоящим общением
+              вокруг авто-культуры.
+            </p>
+          </article>
+          <aside class="contact-card">
+            <strong>Связь</strong>
+            <p>Связаться можно в личных сообщениях, если хотите узнать больше о формате, времени и деталях проведения.</p>
+            <div class="contact-links">
+              <a href="#">Написать в личные сообщения</a>
+              <a href="#">Уточнить формат</a>
+              <a href="#">Узнать подробности</a>
+            </div>
+          </aside>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="container">Автомобильное мероприятие • Ростов-на-Дону • Презентационный сайт проекта</div>
+    </footer>
+  </body>
+</html>
